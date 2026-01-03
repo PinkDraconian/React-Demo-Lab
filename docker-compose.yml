@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    depends_on:
+      - react2shell
+
+  react2shell:
+    build: ./react2shell-lab
+    expose:
+      - "3000"
+    # Optional: also expose it on the host for direct access
+    ports:
+      - "3001:3000"
