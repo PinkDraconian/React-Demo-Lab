@@ -19,18 +19,7 @@ Build already runs in Docker build step, but locally you can:
 npm i
 npm run build
 
-Then search bundles:
-grep -R "lab_secret" .next/static/chunks || true
+Then search bundles in inspector for the secret
 
-## 4) “React2Shell-like” simulation
-This is NOT the real CVE exploit.
-It demonstrates the class of mistake: trusting network-supplied structured instructions.
-
-Try:
-curl -s -X POST http://localhost:3000/api/rsc-sim \
-  -H "content-type: application/json" \
-  -d '{"action":"readFile","path":"/etc/hostname"}'
-
-curl -s -X POST http://localhost:3000/api/rsc-sim \
-  -H "content-type: application/json" \
-  -d '{"action":"env","name":"INTERNAL_SIGNING_KEY"}'
+## 4) React2Shell
+See the solution in that folder.
