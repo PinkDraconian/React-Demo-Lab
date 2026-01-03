@@ -1,7 +1,6 @@
 # React Security Lab (training)
 
 ## Setup
-cp .env.example .env
 docker compose up --build
 
 Open: http://localhost:3000
